@@ -4,7 +4,7 @@
 
 Staff messaging is a separate collaboration feature. It is not part of the signed clinical record and does not create clinical orders, approvals, or signatures.
 
-The migration 20261130092503_staff_messaging.sql is prepared for review. It has not been applied to Supabase. The active clinical project is zhodknuzuyxzqgfjrghj; the finance and call-center project must never be used for this feature.
+The messaging schema migrations 20261130093308_staff_messaging.sql and 20261130093450_staff_messaging_indexes.sql are applied to the active clinical project `zhodknuzuyxzqgfjrghj`. The `messaging` schema is exposed through the Data API alongside the existing `public` and `graphql_public` schemas. The finance and call-center project must never be used for this feature.
 
 The messaging-only Vercel project `ekagra-staff-messaging` (ID `prj_E5yQacFq1oN72YoXul3JOAfBQYIo`) is connected to the same GitHub repository. Vercel SSO protection is enabled for its generated deployment domains. Its project-specific `MESSAGING_ONLY_DEPLOYMENT=true` environment variable restricts that deployment to `/app/messages` and staff login; the existing EHR project does not set this variable and keeps its existing routes.
 

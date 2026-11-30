@@ -397,10 +397,13 @@ language plpgsql security definer set search_path=pg_catalog
 as $$
 declare v_source messaging.messages%rowtype; v_source_name text; v_source_author text; v_clinic uuid; v_dm uuid; v_new_id uuid; v_recipient uuid;
 begin
-  select m,c.name,c.clinic_id,s.full_name into v_source,v_source_name,v_clinic,v_source_author
+  select m into v_source
   from messaging.messages m join messaging.conversations c on c.id=m.conversation_id
   join identity.staff_profiles s on s.id=m.sender_id where m.id=p_message_id and m.deleted_at is null;
   if v_source.id is null or not messaging.can_view_conversation(v_source.conversation_id) then raise exception 'Source message is unavailable'; end if;
+  select c.name,c.clinic_id,s.full_name into v_source_name,v_clinic,v_source_author
+  from messaging.conversations c join identity.staff_profiles s on s.id=v_source.sender_id
+  where c.id=v_source.conversation_id;
   if coalesce(cardinality(p_recipient_ids),0) not between 1 and 10 then raise exception 'Select 1 to 10 staff recipients'; end if;
   for v_recipient in select distinct unnest(p_recipient_ids) loop
     if v_recipient=auth.uid() or not exists(select 1 from identity.staff_profiles s join identity.staff_clinic_memberships scm on scm.staff_id=s.id
