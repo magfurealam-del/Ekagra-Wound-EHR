@@ -76,9 +76,15 @@ export function StaffLoginForm({ messagingOnly }: { messagingOnly: boolean }) {
         </form>
 
         {messagingOnly ? (
-          <p className="login-access-note">Access follows your active Ekagra clinic membership.</p>
+          <div className="login-footer">
+            <Link className="login-help-link" href="/auth/staff/reset-password">Set up or reset your password</Link>
+            <p className="login-access-note">Access follows your active Ekagra clinic membership.</p>
+          </div>
         ) : (
-          <Link className="text-link" href="/">← Back to Ekagra EHR</Link>
+          <div className="login-footer">
+            <Link className="login-help-link" href="/auth/staff/reset-password">Forgot your password?</Link>
+            <Link className="text-link" href="/">← Back to Ekagra EHR</Link>
+          </div>
         )}
       </section>
     </main>

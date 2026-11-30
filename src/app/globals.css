@@ -134,4 +134,9 @@
 .login-submit{width:100%;min-height:52px;justify-content:space-between;margin:12px 0 0;cursor:pointer}
 .login-submit:disabled{cursor:wait;opacity:.75}
 .login-access-note{border-top:1px solid #e8efeb;padding-top:18px;margin-top:21px!important;font-size:12px!important;text-align:center;color:#81958f!important}
+.login-footer{display:grid;gap:14px;text-align:center}
+.login-help-link{font-size:12px;font-weight:700;color:#28796f;text-decoration:underline;text-underline-offset:3px}
+.login-success{margin:8px 0 0!important;color:#26765f!important;font-size:13px!important}
+.login-session-error{text-align:center;margin-top:24px}
+.login-session-error .login-help-link{display:inline-block;margin-top:8px}
 @media(max-width:600px){.login-card .brand-mark{margin-bottom:38px}}
