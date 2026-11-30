@@ -116,3 +116,22 @@
 @media(max-width:900px){.messages-heading{align-items:flex-start;flex-direction:column}.message-layout{grid-template-columns:220px minmax(0,1fr)}}
 @media(max-width:650px){.workspace-shell{grid-template-columns:54px 1fr}.sidebar{padding:14px 7px}.message-layout{grid-template-columns:1fr;height:auto;min-height:calc(100vh - 240px);overflow:visible}.message-sidebar{border-right:0;border-bottom:1px solid var(--line);max-height:250px}.message-main{min-height:520px}.messages-toolbar{width:100%}.messages-toolbar button{flex:1}.message-stream{max-height:440px}.conversation-header{align-items:flex-start}.conversation-controls{flex-direction:column}.composer-tools{gap:7px;flex-wrap:wrap}.composer-count{order:5;width:100%;margin-left:0}.message-create-form{width:100%}}
 
+/* Staff sign-in: a distinct form surface that stays readable on the shared EHR theme. */
+.messaging-login-page{background:radial-gradient(circle at 84% 12%,#dcefe6 0,transparent 32%),linear-gradient(135deg,#f4f8f4,#edf5f0)}
+.login-card{width:min(100%,560px);max-width:560px;padding:clamp(30px,6vw,58px)}
+.login-card .brand-mark{margin-bottom:52px}
+.login-card .brand-mark>span{width:52px;height:52px;border-radius:16px;font-size:17px}
+.login-card .brand-mark strong{font-size:20px}
+.login-card .brand-mark small{font-size:13px}
+.login-card h1{font-size:clamp(36px,6vw,52px);line-height:1.04;letter-spacing:-.055em;margin:14px 0 16px}
+.login-card>p:not(.eyebrow){font-size:15px;line-height:1.7;color:#667f79;margin:0 0 26px}
+.login-form{display:grid;grid-template-columns:1fr;gap:9px;margin:26px 0 8px}
+.login-form label{font-size:13px;font-weight:700;color:#365e56;margin-top:4px}
+.login-form input{width:100%;min-height:48px;border:1px solid #ceded7;border-radius:7px;background:#fbfdfb;padding:12px 14px;font:400 15px Arial,Helvetica,sans-serif;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+.login-form input::placeholder{color:#9aaba5}
+.login-form input:focus{border-color:#438d83;box-shadow:0 0 0 3px #438d8320}
+.login-form .login-error{margin:6px 0 0}
+.login-submit{width:100%;min-height:52px;justify-content:space-between;margin:12px 0 0;cursor:pointer}
+.login-submit:disabled{cursor:wait;opacity:.75}
+.login-access-note{border-top:1px solid #e8efeb;padding-top:18px;margin-top:21px!important;font-size:12px!important;text-align:center;color:#81958f!important}
+@media(max-width:600px){.login-card .brand-mark{margin-bottom:38px}}
