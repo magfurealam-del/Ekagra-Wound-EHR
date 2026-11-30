@@ -6,20 +6,29 @@ Staff messaging is a separate collaboration feature. It is not part of the signe
 
 The messaging schema migrations 20261130093308_staff_messaging.sql and 20261130093450_staff_messaging_indexes.sql are applied to the active clinical project `zhodknuzuyxzqgfjrghj`. The `messaging` schema is exposed through the Data API alongside the existing `public` and `graphql_public` schemas. The finance and call-center project must never be used for this feature.
 
-The messaging-only Vercel project `ekagra-staff-messaging` (ID `prj_E5yQacFq1oN72YoXul3JOAfBQYIo`) is connected to the same GitHub repository. Vercel SSO protection is enabled for its generated deployment domains. Its project-specific `MESSAGING_ONLY_DEPLOYMENT=true` environment variable restricts that deployment to `/app/messages` and staff login; the existing EHR project does not set this variable and keeps its existing routes.
+The messaging-only Vercel project `ekagra-staff-messaging` (ID `prj_E5yQacFq1oN72YoXul3JOAfBQYIo`) is connected to the same GitHub repository. Its production deployment is SSO-protected and available at `https://ekagra-staff-messaging.vercel.app`. The project-specific `MESSAGING_ONLY_DEPLOYMENT=true` environment variable restricts it to `/app/messages` and staff login; the existing EHR project does not set this variable and keeps its existing routes. The temporary Ignored Build Step hold has been removed.
 
-The new project currently has no deployments or domains. Its Ignored Build Step is temporarily configured to skip builds until the messaging-only middleware reaches GitHub and a staging EHR project is ready. Before the first preview, configure only staging Supabase credentials in this project; remove the Ignored Build Step hold after both prerequisites are met.
+There is no staging EHR project on the connected Supabase account. The initial deployment therefore uses the production clinical project after an explicit release request. Keep preview deployments without clinical credentials until a staging project is available.
+
+## Backend controls
+
+- Every conversation is clinic-scoped; only active staff with a membership in that clinic can create conversations or join its open channels.
+- Conversation reads are row-level security protected by active clinic staff status and conversation membership. Writes go through narrowly scoped authenticated RPC functions; client roles receive `SELECT` only on messaging tables.
+- The private `staff-message-images` bucket allows only JPEG, PNG, and WebP images up to 10 MB. Upload and download storage policies bind each object to an active clinic, conversation membership, and sender; attachment reads also pass message visibility checks.
+- Patient search/linking checks the caller's existing EHR patient access plus the conversation clinic. Chart links are filtered again on read. Forwarding creates a new attributed DM copy and does not add recipients to the source conversation.
+- Message search uses PostgreSQL full-text indexes and filters by conversation access. Edits preserve prior text, deletes are soft deletes with history, sends accept an idempotency key, and inbox, parent-message, and foreign-key lookup paths are indexed.
+- The `messaging` schema is exposed in the Data API, but no anonymous schema, table, or search-function privileges are granted. All eight messaging tables have RLS enabled.
 
 Before a deployment:
 
-1. Create or identify a separate clinical staging Supabase project. The current connected account has no staging EHR project.
-2. Apply the migration to staging only, after checking its project ID. Run the staff, clinic-boundary, attachment, forwarding, and search checks before promoting.
-3. Add the messaging schema to the staging project's Supabase API exposed schemas. The application uses the schema selector; SQL grants alone do not expose a PostgREST schema.
-4. Confirm the staging Storage bucket staff-message-images is private and that realtime publication includes messaging.messages and messaging.message_reactions.
-5. Deploy a protected Vercel Preview connected to staging credentials, not the production clinical credentials.
-6. Apply the reviewed migration to production and deploy only after explicit release approval.
+1. Create a separate clinical staging Supabase project and verify its project ID before any migration.
+2. Apply the messaging migrations to staging, expose only the `messaging` schema, and verify its private image bucket and realtime publication.
+3. Run the staff, clinic-boundary, attachment, forwarding, search, and image access checks with synthetic accounts before enabling Preview credentials.
+4. Keep staging credentials on Preview and production credentials on Production only.
 
 Do not put Supabase service-role keys or message contents in logs.
+
+Initial production schema and privilege checks passed. They confirm eight RLS-enabled messaging tables, authenticated-only table/RPC access, and no anonymous access. Full positive/negative workflow acceptance checks require synthetic staff accounts and should be run in staging before routine use.
 
 ## Acceptance checks
 
